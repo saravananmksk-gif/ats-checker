@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATS Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>ATS Resume Checker</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="resume" required><br><br>
+        <textarea name="jd" placeholder="Paste Job Description" rows="6" cols="50"></textarea><br><br>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if score is not none %}
+    <div class="result-box">
+
+        <h3>Match Score: {{ score }}%</h3>
+
+        {% if found %}
+        <h4>Skills Found:</h4>
+        <ul>
+            {% for s in found %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if missing %}
+        <h4>Missing Skills:</h4>
+        <ul>
+            {% for s in missing %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if suggestions %}
+        <h4>Suggestions:</h4>
+        <ul>
+            {% for s in suggestions %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+    </div>
+    {% endif %}
+</body>
+</html>
